@@ -10,6 +10,8 @@
   fica guardado e Arquivo ▸ Reverter para o Original volta a ele.
 - Exportar (JPEG, PNG, HEIC, TIFF, WebP, AVIF) com qualidade; Inspetor (⌘I) com dimensões e EXIF.
 - Apresentação de Slides (⇧⌘F); Apagar (⌘⌫) manda para a Lixeira; Novo da Área de Transferência (⌘N).
+- PDF: cada PDF abre numa janela própria (pdfprevia.py: miniaturas, índice, busca, marcação, assinatura,
+  operações de página), instalada em /usr/local/share/pomar/previa/.
 """
 import hashlib
 import math
@@ -44,6 +46,31 @@ CORES = [QColor(255, 59, 48), QColor(255, 149, 0), QColor(255, 204, 0), QColor(5
          QColor(175, 82, 222), QColor(0, 0, 0), QColor(255, 255, 255)]
 
 
+def modulo_pdf():
+    """O módulo da janela de PDF (pdfprevia.py ao lado, ou o instalado); None se faltar o Poppler."""
+    for p in (os.path.dirname(os.path.abspath(__file__)), '/usr/local/share/pomar/previa'):
+        if os.path.isfile(os.path.join(p, 'pdfprevia.py')) and p not in sys.path:
+            sys.path.insert(0, p)
+    try:
+        import pdfdoc
+        if not pdfdoc.disponivel():
+            return None
+        import pdfprevia
+        return pdfprevia
+    except ImportError:
+        return None
+
+
+def e_pdf(caminho):
+    if os.path.splitext(caminho)[1].lower() == '.pdf':
+        return True
+    try:
+        with open(caminho, 'rb') as f:
+            return f.read(5) == b'%PDF-'
+    except OSError:
+        return False
+
+
 def formatos_leitura():
     return {bytes(f).decode().lower() for f in QImageReader.supportedImageFormats()}
 
@@ -60,6 +87,9 @@ def pasta_cache():
 
 
 def tema_escuro():
+    v = os.environ.get('MACBOOK_APARENCIA', '').strip()       # testes e capturas
+    if v in ('claro', 'escuro'):
+        return v == 'escuro'
     try:
         with open(os.path.expanduser('~/.config/macbook-aparencia')) as f:
             return f.read().strip() == 'escuro'
@@ -1302,8 +1332,16 @@ class Previa(QMainWindow):
     # ---------- abrir e navegar
     def abrir(self, caminhos):
         caminhos = [os.path.abspath(c) for c in caminhos if os.path.exists(c)]
-        if not caminhos:
-            return False
+        pdfs = [c for c in caminhos if os.path.isfile(c) and e_pdf(c)]
+        if pdfs:                              # PDF: janela própria, como no Preview
+            caminhos = [c for c in caminhos if c not in pdfs]
+            m = modulo_pdf()
+            abertos = [m.abrir(c, sys.modules[__name__], abrir_outros=self.abrir, pai=self) for c in pdfs] if m else []
+            if not m:
+                QMessageBox.warning(self, 'Pré-Visualização', 'Para abrir PDF falta o pacote python3-poppler-qt5.') \
+                    if not os.environ.get('MACBOOK_PREVIA_SEM_PERGUNTA') else None
+            if not caminhos:
+                return 'pdf' if any(abertos) else False
         if len(caminhos) == 1 and os.path.isfile(caminhos[0]):
             if not e_imagem(caminhos[0]) and not QImageReader(caminhos[0]).canRead():
                 return False
@@ -1333,6 +1371,8 @@ class Previa(QMainWindow):
         self.lateral.setVisible(self.b_lateral.marcado and len(lista) > 1)
         self.mostrar(lista.index(alvo))
         QTimer.singleShot(0, self._carregar_miniaturas)
+        if pdfs and not self.isVisible():     # imagens soltas numa janela de PDF: esta janela aparece
+            self.show()
         return True
 
     def _imagens_da_pasta(self, pasta):
@@ -1688,7 +1728,7 @@ class Previa(QMainWindow):
     def escolher_abrir(self):
         fmts = ' '.join('*.' + f for f in sorted(formatos_leitura()))
         cs, _ = QFileDialog.getOpenFileNames(self, 'Abrir', QStandardPaths.writableLocation(
-            QStandardPaths.PicturesLocation), f'Imagens ({fmts})')
+            QStandardPaths.PicturesLocation), f'Imagens e PDF ({fmts} *.pdf);;PDF (*.pdf);;Imagens ({fmts})')
         if cs:
             self.abrir(cs)
         return bool(cs)
@@ -1742,9 +1782,14 @@ def main():
     app.setWindowIcon(QIcon.fromTheme('image-viewer'))
     args = [QUrl(a).toLocalFile() if a.startswith('file:') else a for a in sys.argv[1:] if not a.startswith('-')]
     j = Previa()
-    if not args or not j.abrir(args):
+    r = j.abrir(args) if args else False
+    if not r:
         if not j.escolher_abrir():
             return
+        r = j.vista.doc is not None or 'pdf'
+    if r == 'pdf' and j.vista.doc is None:      # só PDFs: a janela de imagens fica escondida
+        app.setQuitOnLastWindowClosed(True)
+        sys.exit(app.exec_())
     j.show()
     if shutil.which('wmctrl'):           # o KWin às vezes abre sem foco (prevenção de roubo de foco)
         QTimer.singleShot(250, lambda: subprocess.call(['wmctrl', '-ia', hex(int(j.winId()))],

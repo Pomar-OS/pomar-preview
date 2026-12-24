@@ -2,7 +2,7 @@
 
 # Pomar Preview
 
-Open and adjust images: folder thumbnails, zoom, rotate, crop, markup, color and size adjustments and export.
+Open and adjust images and PDFs: markup, signatures, forms, search, and pages to rotate, reorder and combine.
 
 Part of **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, which brings the Mac way of working to any computer running Ubuntu 24.04, especially old Macs. Development happens in `pomar-os`; this repository is a copy synced on every release, for anyone who wants to study or reuse just this program. The interface is in Brazilian Portuguese (in Pomar OS this app is called **Pré-Visualização**).
 
@@ -10,20 +10,25 @@ Part of **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, which brings the M
 
 ## What it does
 
-- Sidebar with the images in the folder; ← and → switch between them
-- Zoom with ⌘+ ⌘− ⌘0 ⌘9, a two-finger pinch or a double click
-- Rotate, flip, select and Crop (⌘K), Adjust Size and Adjust Color
-- Markup (⇧⌘A): pen, shapes, arrows and text
-- Saves when you move to another image, as on a Mac; the original is kept so you can Revert
-- Exports JPEG, PNG, HEIC, TIFF, WebP and AVIF; Slideshow (⇧⌘F)
+- Images: folder thumbnails, zoom, rotate, Crop (⌘K), Adjust Size and Color, export JPEG, PNG, HEIC, TIFF, WebP and AVIF
+- PDF: continuous, single or two-page view; thumbnails, table of contents, notes and bookmarks in the sidebar
+- Find (⌘F) with a results list; select and copy text; clickable links
+- Markup (⇧⌘A): highlight, underline, strikethrough, shapes, arrows, text boxes, notes and a saved signature
+- Fills in forms; marks become standard PDF annotations and the text stays selectable
+- Rotate (⌘L/⌘R), delete, reorder by dragging thumbnails, insert and combine PDFs, export pages and print (⌘P)
 
 ## Shortcuts
 
 | Shortcut | What it does |
 |---|---|
-| ⌘K | crop |
 | ⇧⌘A | markup |
 | ⌘L / ⌘R | rotate |
+| ⌘F | find |
+| ⌘K | crop (image) |
+| ⌥⌘1–5 | sidebar |
+| ⌘9 / ⌥⌘9 | fit page / fit width |
+| ⌘D | add bookmark |
+| ⌘P | print |
 | ⌘I | inspector |
 
 ## Use

@@ -2,7 +2,7 @@
 
 # Pomar Pré-Visualização
 
-Abre e ajusta imagens: miniaturas da pasta, zoom, girar, cortar, marcação, ajustar cor e tamanho e exportar.
+Abre e ajusta imagens e PDFs: marcação, assinatura, formulários, busca e páginas para girar, reordenar e combinar.
 
 Faz parte do **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, que dá o jeito do Mac a qualquer computador com Ubuntu 24.04, principalmente aos Macs antigos. O desenvolvimento acontece no `pomar-os`; este repositório é uma cópia sincronizada a cada versão, para quem quer estudar ou reaproveitar só este programa.
 
@@ -10,20 +10,25 @@ Faz parte do **[Pomar OS](https://github.com/Pomar-OS/pomar-os)**, que dá o jei
 
 ## O que faz
 
-- Barra lateral com as imagens da pasta; ← e → trocam
-- Zoom com ⌘+ ⌘− ⌘0 ⌘9, pinça de dois dedos ou clique duplo
-- Girar, espelhar, selecionar e Cortar (⌘K), Ajustar Tamanho e Ajustar Cor
-- Marcação (⇧⌘A): caneta, formas, setas e texto
-- Grava ao trocar de imagem, como no Mac; o original fica guardado para Reverter
-- Exporta JPEG, PNG, HEIC, TIFF, WebP e AVIF; Apresentação de Slides (⇧⌘F)
+- Imagens: miniaturas da pasta, zoom, girar, Cortar (⌘K), Ajustar Tamanho e Cor, exportar JPEG, PNG, HEIC, TIFF, WebP e AVIF
+- PDF: vista contínua, uma ou duas páginas; miniaturas, índice, notas e marcadores na barra lateral
+- Buscar (⌘F) com a lista de resultados; selecionar e copiar texto; links clicáveis
+- Marcação (⇧⌘A): destacar, sublinhar, tachar, formas, setas, caixa de texto, notas e assinatura guardada
+- Preenche formulários; as marcas viram anotações de PDF padrão e o texto continua selecionável
+- Girar (⌘L/⌘R), apagar, reordenar arrastando miniaturas, inserir e combinar PDFs, exportar páginas e imprimir (⌘P)
 
 ## Atalhos
 
 | Atalho | O que faz |
 |---|---|
-| ⌘K | cortar |
 | ⇧⌘A | marcação |
 | ⌘L / ⌘R | girar |
+| ⌘F | buscar |
+| ⌘K | cortar (imagem) |
+| ⌥⌘1–5 | barra lateral |
+| ⌘9 / ⌥⌘9 | ajustar à página / à largura |
+| ⌘D | adicionar marcador |
+| ⌘P | imprimir |
 | ⌘I | inspetor |
 
 ## Usar

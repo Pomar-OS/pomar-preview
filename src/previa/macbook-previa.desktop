@@ -2,12 +2,12 @@
 Type=Application
 Name=Pré-Visualização
 Name[en]=Preview
-GenericName=Visualizador de Imagens
-Comment=Ver, marcar, cortar, girar e exportar imagens
+GenericName=Visualizador de Imagens e PDF
+Comment=Ver e marcar imagens e PDFs; assinar, combinar e reorganizar páginas
 Exec=macbook-previa %U
 Icon=image-viewer
 Terminal=false
 Categories=Graphics;Viewer;Qt;
-Keywords=imagem;foto;preview;visualizador;gwenview;
-MimeType=image/jpeg;image/png;image/gif;image/webp;image/bmp;image/tiff;image/heic;image/heif;image/avif;image/jxl;image/svg+xml;image/x-icon;image/vnd.microsoft.icon;image/x-portable-pixmap;image/x-xcf;image/vnd.adobe.photoshop;image/x-tga;
+Keywords=imagem;foto;preview;visualizador;gwenview;pdf;okular;assinar;assinatura;documento;
+MimeType=application/pdf;image/jpeg;image/png;image/gif;image/webp;image/bmp;image/tiff;image/heic;image/heif;image/avif;image/jxl;image/svg+xml;image/x-icon;image/vnd.microsoft.icon;image/x-portable-pixmap;image/x-xcf;image/vnd.adobe.photoshop;image/x-tga;
 StartupWMClass=macbook-previa
