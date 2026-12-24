@@ -1135,7 +1135,7 @@ class Miniaturas(QListWidget):
             self.inserir.emit(cs, destino)
 
     def mimeData(self, itens):
-        """Arrastar miniaturas para fora (o Celeiro, a mesa) leva um PDF com essas páginas."""
+        """Arrastar miniaturas para fora (o app Arquivos, a mesa) leva um PDF com essas páginas."""
         md = super().mimeData(itens)
         f = getattr(self, 'exportar_arraste', None)
         if f:

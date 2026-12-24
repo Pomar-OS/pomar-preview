@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PDF na Pré-Visualização (como o Preview do macOS): o Okular fica instalado de reserva, fora da Colheita e da Dock.
+# PDF na Pré-Visualização (como o Preview do macOS): o Okular fica instalado de reserva, fora dos Apps e da Dock.
 # Idempotente. Roda depois de o 75-macos.sh instalar /usr/local/bin/macbook-previa.
 #   /usr/local/share/pomar/previa/{pdfdoc,pdfprevia}.py       a janela de PDF e o motor
 #   /usr/local/share/applications/org.kde.okular.desktop      cópia do Okular com NoDisplay=true
@@ -35,7 +35,7 @@ python3 -m py_compile "$LIB/pdfdoc.py" "$LIB/pdfprevia.py"
 install -Dm644 "$E/macbook-previa.desktop" "$APPS/macbook-previa.desktop"     # agora com application/pdf
 
 if python3 -c 'import popplerqt5, pypdf' 2>/dev/null; then
-  # Okular de reserva: fora da Colheita e da Dock, sem deixar de existir (Abrir Com ▸ Okular continua)
+  # Okular de reserva: fora dos Apps e da Dock, sem deixar de existir (Abrir Com ▸ Okular continua)
   if [ -f /usr/share/applications/org.kde.okular.desktop ]; then
     grep -v '^NoDisplay=' /usr/share/applications/org.kde.okular.desktop \
       | sed '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' > "$APPS/org.kde.okular.desktop"

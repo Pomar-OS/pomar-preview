@@ -8,7 +8,7 @@ Mudanças dentro de `scripts/remote/arquivos/previa/`:
   MimeType, palavras-chave pdf/okular/assinar). Os 17 testes de imagem continuam passando.
 
 "Pré-Visualização" é o nome do próprio macOS: vale para as duas marcas. O Okular continua instalado
-(40-desktop), só sai da Colheita e da Dock (Abrir Com ▸ Okular continua).
+(40-desktop), só sai dos Apps e da Dock (Abrir Com ▸ Okular continua).
 
 ## 1. Instalação (75-macos.sh)
 
@@ -37,7 +37,7 @@ for par in org.kde.elisa:macbook-musica org.kde.gwenview:macbook-previa org.kde.
 (se a Dock já tiver a Pré-Visualização, o item do Okular só sai: o `instalar-pdf.sh` já apaga
 `*-org.kde.okular.dockitem`; trocar a linha acima é opcional.)
 
-## 2. Padrão, Dock e Colheita (fora desta pasta; não editei)
+## 2. Padrão, Dock e Apps (fora desta pasta; não editei)
 
 `70-usuario.sh`, linha 118: trocar
 
@@ -58,7 +58,7 @@ for a in arquivos macbook-launchpad google-chrome youtube firefox firefox_firefo
 ```
 
 `macos/launchpad.py`: em `PRIMEIRA`, tirar `'org.kde.okular.desktop'` (linha ~57); em `SUBSTITUTOS`,
-acrescentar `'org.kde.okular.desktop': 'macbook-previa.desktop'`. (O Okular já some da Colheita sozinho: o
+acrescentar `'org.kde.okular.desktop': 'macbook-previa.desktop'`. (O Okular já some dos Apps sozinho: o
 `instalar-pdf.sh` grava a cópia com `NoDisplay=true` em /usr/local/share/applications/org.kde.okular.desktop.)
 Rodar `macos/teste_launchpad.py` depois, se existir.
 
@@ -72,7 +72,7 @@ Checagens:
 
 ```bash
 chk "PDF abre na Pré-Visualização"  "[ \"\$(como_user xdg-mime query default application/pdf)\" = macbook-previa.desktop ]"
-chk "Okular fora da Colheita"       "grep -q '^NoDisplay=true' /usr/local/share/applications/org.kde.okular.desktop"
+chk "Okular fora dos Apps"       "grep -q '^NoDisplay=true' /usr/local/share/applications/org.kde.okular.desktop"
 chk "Okular fora da Dock"           "! ls $C/plank/dock1/launchers/ | grep -q org.kde.okular.dockitem"
 chk "Poppler e pypdf"               "python3 -c 'import popplerqt5, pypdf'"
 ```
