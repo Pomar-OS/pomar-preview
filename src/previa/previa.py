@@ -1278,7 +1278,7 @@ class Previa(QMainWindow):
         acao(m, 'Desfazer', 'Ctrl+Z', self.desfazer)
         acao(m, 'Refazer', 'Ctrl+Shift+Z', self.refazer)
         m.addSeparator()
-        acao(m, 'Copiar', 'Ctrl+C', self.copiar)
+        acao(m, 'Copiar', ['Ctrl+C', 'Ctrl+Insert'], self.copiar)
         acao(m, 'Selecionar Tudo', 'Ctrl+A', self.selecionar_tudo)
         acao(m, 'Apagar Seleção', None, lambda: self.vista.apagar_escolhida())
         m = self.menuBar().addMenu('Visualizar')

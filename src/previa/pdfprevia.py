@@ -1598,7 +1598,7 @@ class JanelaPDF(QMainWindow):
         self.a_desfazer = acao(m, 'Desfazer', 'Ctrl+Z', self.desfazer)
         self.a_refazer = acao(m, 'Refazer', 'Ctrl+Shift+Z', self.refazer)
         m.addSeparator()
-        acao(m, 'Copiar', 'Ctrl+C', self.copiar)
+        acao(m, 'Copiar', ['Ctrl+C', 'Ctrl+Insert'], self.copiar)
         acao(m, 'Selecionar Tudo', 'Ctrl+A', self.vista.selecionar_tudo)
         acao(m, 'Apagar', None, self.apagar)
         m.addSeparator()
